@@ -5,12 +5,16 @@ try:
     sales = []
     for value in data:
         sales.append(int(value.strip()))
-
-    total_sales = sum(sales)
+ 
+    if sales:
+        total_sales = sum(sales)
     average_sales = total_sales / len(sales)
 
     print("Total Sales:", total_sales)
     print("Average Sales:", average_sales)
+    else:
+        print("No sales data found.")
+
 
 except FileNotFoundError:
     print("File not found.")
